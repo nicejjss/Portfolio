@@ -7,7 +7,7 @@ export class TimelineController extends BaseController {
         {
             'name': 'VTI',
             'img': './assets/resource/image/timeline/vti.jpg',
-            'year': "2023 -",
+            'year': "2023 - Present",
         },
         {
             'name': 'GRADUATION - HOU',
@@ -84,4 +84,5 @@ export class TimelineController extends BaseController {
         li.appendChild(img);
     }
 }
+
 
