@@ -1,4 +1,4 @@
-import { BaseController } from "./components/base.js";
+import { BaseController } from "./components/base.js?v=5";
 export class HomeController extends BaseController {
 
     dynamicTexts = [
@@ -33,41 +33,83 @@ export class HomeController extends BaseController {
     }
 
     displayLeftDetail(element){
-        let pstaticText = document.createElement('p');
+        // Welcome Badge
+        let badge = document.createElement('span');
+        badge.className = 'welcome-badge';
+        badge.innerText = 'HELLO, WORLD! 👋';
+        element.appendChild(badge);
+        this.displayAnimation(badge, 'fromLeftToRight', 0.5, 'ease-out', 0);
+
+        // Static Greeting Container
+        let greetBox = document.createElement('div');
+        greetBox.className = 'greet-container';
+        
+        let pstaticText = document.createElement('span');
         pstaticText.id = 'text-static';
         pstaticText.innerText = this.staticText;
-
-        element.appendChild(pstaticText);
-        this.getDynamicElementCircle(element);
-        this.displayAnimation(pstaticText, 'fromLeftToRight', 0.5, 'linear',0);
+        greetBox.appendChild(pstaticText);
+        element.appendChild(greetBox);
+        
+        this.displayAnimation(pstaticText, 'fromLeftToRight', 0.5, 'ease-out', 0.15);
+        
+        // Dynamic Typewriter
+        this.getDynamicElementCircle(greetBox);
+        
+        // Professional Intro
+        let introPara = document.createElement('p');
+        introPara.className = 'home-intro';
+        introPara.innerText = 'IT Engineer & Full-Stack Developer based in Vietnam. Building elegant, high-performance web applications with a focus on polished user experiences.';
+        element.appendChild(introPara);
+        this.displayAnimation(introPara, 'fromLeftToRight', 0.5, 'ease-out', 0.4);
     }
 
     getDynamicElementCircle(introduce) {
-        this.getDynamicElement(introduce);
-        this.setI = setInterval(() => this.getDynamicElement(introduce), 6000);
-    }
-
-    getDynamicElement(introduce) {
-        let dynamicT = document.getElementById('texts-dynamic');
-        if (document.body.contains(dynamicT)) {
-            dynamicT.remove();
-        }
-
-        if (this.countText === this.dynamicTexts.length) {
-            this.countText = 0;
-        }
-
         let divDynamicText = document.createElement('div');
         divDynamicText.id = 'texts-dynamic';
         divDynamicText.classList.add('text');
-        divDynamicText.innerText = this.dynamicTexts[this.countText];
         introduce.appendChild(divDynamicText);
-        this.countText++;
+
+        let typeWord = () => {
+            if (!document.body.contains(divDynamicText)) return;
+            if (this.countText === this.dynamicTexts.length) {
+                this.countText = 0;
+            }
+            let word = this.dynamicTexts[this.countText];
+            this.countText++;
+
+            let i = 0;
+            divDynamicText.textContent = '';
+
+            let typeChar = () => {
+                if (!document.body.contains(divDynamicText)) return;
+                if (i < word.length) {
+                    divDynamicText.textContent += word.charAt(i);
+                    i++;
+                    this.typeTimeout = setTimeout(typeChar, 150);
+                } else {
+                    this.typeTimeout = setTimeout(eraseWord, 2000);
+                }
+            };
+
+            let eraseWord = () => {
+                if (!document.body.contains(divDynamicText)) return;
+                if (divDynamicText.textContent.length > 0) {
+                    divDynamicText.textContent = divDynamicText.textContent.slice(0, -1);
+                    this.typeTimeout = setTimeout(eraseWord, 80);
+                } else {
+                    this.typeTimeout = setTimeout(typeWord, 500);
+                }
+            };
+
+            typeChar();
+        };
+
+        this.typeTimeout = setTimeout(typeWord, 50);
     }
 
     clearContext() {
         super.clearContext();
-        clearInterval(this.setI);
+        clearTimeout(this.typeTimeout);
     }
 }
 

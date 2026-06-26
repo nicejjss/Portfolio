@@ -1,6 +1,25 @@
 :root {
     --absolute-length: 100%; 
-    --text-color: white;
+    --text-color: #1e293b;
+    --text-muted: #64748b;
+    --text-title: #0f172a;
+    --primary-color: #6366f1;
+    --primary-hover: #4f46e5;
+    --primary-light: rgba(99, 102, 241, 0.08);
+    --accent-color: #06b6d4;
+    
+    --bg-glass-panel: rgba(255, 255, 255, 0.55);
+    --bg-glass-card: rgba(255, 255, 255, 0.75);
+    --border-glass: 1px solid rgba(255, 255, 255, 0.5);
+    --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+    --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+    
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 8px;
+    
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    
     --FLAG-OFF: 0;
     --FLAG-ON: 1;
 }

@@ -1,46 +1,69 @@
-@import url("./components/constants.css");
-@import url("./components/background.css");
-@import url("./components/navigation.css");
-@import url("./home.css");
-@import url("./code.css");
-@import url("./about.css");
-@import url("./timeline.css");
+@import url("./components/constants.css?v=5");
+@import url("./components/background.css?v=5");
+@import url("./components/navigation.css?v=5");
+@import url("./home.css?v=5");
+@import url("./code.css?v=5");
+@import url("./about.css?v=5");
+@import url("./timeline.css?v=5");
 
 * {
-    margin: var(--FLAG-OFF) auto;
-    padding: var(--FLAG-OFF);
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
+}
+
+body {
     color: var(--text-color);
-    font-family: sans-serif;
-    font-weight: 600;
+    font-family: var(--font-sans);
+    background-color: #f8fafc;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 header {
     height: 10vh;
     width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 40px;
+    z-index: 100;
+    position: relative;
 }
 
 .container {
     display: flex;
-    height: 90vh;
-    max-width: 1250px;
-    width: 90%;
-    margin: var(--FLAG-OFF) auto;
+    height: 85vh;
+    max-width: 1300px;
+    width: 92%;
+    margin: 0 auto;
     position: relative;
+    gap: 30px;
+    padding-bottom: 2rem;
 }
 
 #left-side,
 #right-side {
     width: 50%;
+    height: 100%;
     position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 #left-side {
-    z-index: var(--FLAG-ON);
+    z-index: 10;
+}
+
+#right-side {
+    z-index: 5;
 }
 
 .text {
-    font-size: 5vw;
+    font-size: 4.5vw;
 }
 
 .cleardot {
@@ -56,59 +79,126 @@ header {
     display: block;
 }
 
-
 iframe {
     height: 100%;
-    scroll-behavior: unset;
+    border: none;
 }
 
 .bordered {
-    border-radius: 10px;
+    border-radius: var(--radius-md);
 }
 
-
+/* Animations */
 @keyframes fromLeftToRight {
     0% {
-        left: -10px;
-        opacity: var(--FLAG-OFF);
+        transform: translateX(-30px);
+        opacity: 0;
     }
-
     100% {
-        left: var(--FLAG-OFF);
-        opacity: var(--FLAG-ON);
+        transform: translateX(0);
+        opacity: 1;
     }
 }
 
 @keyframes fromRightToLeft {
     0% {
-        right: -10px;
-        opacity: var(--FLAG-OFF);
+        transform: translateX(30px);
+        opacity: 0;
     }
-
     100% {
-        right: var(--FLAG-OFF);
-        opacity: var(--FLAG-ON);
-    }
-}
-
-@keyframes scaleDown {
-    0% {
-        transform: scale(1.25);
-    }
-
-    100% {
-        transform: scale(1);
+        transform: translateX(0);
+        opacity: 1;
     }
 }
 
 @keyframes fromBottomToTop {
     0% {
-        bottom: -10px;
-        opacity: var(--FLAG-OFF);
+        transform: translateY(30px);
+        opacity: 0;
     }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
 
-    100%{
-        opacity: var(--FLAG-ON);
-        bottom: var(--FLAG-OFF);
+@keyframes scaleDown {
+    0% {
+        transform: scale(1.1);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Global scrollbars for right-side lists */
+#right-side::-webkit-scrollbar,
+#list-web::-webkit-scrollbar,
+#list-timeLine::-webkit-scrollbar {
+    width: 6px;
+}
+
+#right-side::-webkit-scrollbar-track,
+#list-web::-webkit-scrollbar-track,
+#list-timeLine::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#right-side::-webkit-scrollbar-thumb,
+#list-web::-webkit-scrollbar-thumb,
+#list-timeLine::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+}
+
+#right-side::-webkit-scrollbar-thumb:hover,
+#list-web::-webkit-scrollbar-thumb:hover,
+#list-timeLine::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.25);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    body {
+        overflow-y: auto !important;
+        height: auto !important;
+    }
+    
+    header {
+        height: auto;
+        padding: 1rem;
+    }
+    
+    #navigation {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    
+    #navigation li {
+        margin: 0 0.5rem;
+        padding: 6px 10px;
+        font-size: 0.8rem;
+    }
+    
+    .container {
+        flex-direction: column;
+        height: auto;
+        padding-bottom: 3rem;
+        gap: 20px;
+    }
+    
+    #left-side,
+    #right-side {
+        width: 100% !important;
+        height: auto !important;
+    }
+    
+    #background, 
+    #backgroundbefore, 
+    #backgroundafter {
+        background-image: linear-gradient(180deg, #F8FAFC 30%, #E0E7FF 100%) !important;
     }
 }

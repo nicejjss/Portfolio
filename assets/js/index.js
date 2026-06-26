@@ -1,9 +1,9 @@
-import { AboutController } from './about.js';
-import { Background } from './components/background.js';
-import { CodeController } from './code.js';
-import { HomeController } from './home.js';
-import { NavigationController } from './components/navigation.js';
-import { TimelineController } from './timeline.js';
+import { AboutController } from './about.js?v=5';
+import { Background } from './components/background.js?v=5';
+import { CodeController } from './code.js?v=5';
+import { HomeController } from './home.js?v=5';
+import { NavigationController } from './components/navigation.js?v=5';
+import { TimelineController } from './timeline.js?v=5';
 
 class Index {
 
@@ -21,6 +21,16 @@ class Index {
     }
 
 
+    setActiveNav(id) {
+        document.querySelectorAll('#navigation li').forEach(li => {
+            li.classList.remove('active');
+        });
+        let activeLi = document.getElementById(id);
+        if (activeLi) {
+            activeLi.classList.add('active');
+        }
+    }
+
     DisplayFunction() {
         document.getElementById('home').onclick = () => {
             let homeContext = document.getElementsByClassName('image-container-home')[0];
@@ -31,6 +41,7 @@ class Index {
                 this.homeController.displayContext();
             }
             background.displayBackground(this.homeController);
+            this.setActiveNav('home');
         }
 
         document.getElementById('about').onclick = () => {
@@ -42,6 +53,7 @@ class Index {
                 this.aboutController.displayContext();
             }
             background.displayBackground(this.aboutController);
+            this.setActiveNav('about');
         }
 
         document.getElementById('projects').onclick = () => {
@@ -54,6 +66,7 @@ class Index {
             }
 
             background.displayBackground(this.codeController);
+            this.setActiveNav('projects');
         }
 
         document.getElementById('timeline').onclick = () => {
@@ -66,12 +79,14 @@ class Index {
             }
 
             background.displayBackground(this.timelineController);
+            this.setActiveNav('timeline');
         }
     }
 
     displayDefault() {
         this.homeController.displayContext();
         background.displayBackground(this.homeController);
+        this.setActiveNav('home');
     }
 
 }

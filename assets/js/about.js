@@ -1,42 +1,40 @@
-import { BaseController } from "./components/base.js";
-import { FLAG_OFF } from './components/constants.js'
+import { BaseController } from "./components/base.js?v=5";
+import { FLAG_OFF } from './components/constants.js?v=5'
 
 export class AboutController extends BaseController {
 
-    infors = [
-        'Good to see you here! My name is Loc Dao, an Information Technology engineer.',
-        "This's just a simple page I have created, Take a look.",
-        'Cheers!',
-        '',
-        '',
-        'Skills:',
-        '1. Front-end: HTML - CSS - JavaScript - ReactJS',
-        '2. Backe-end: PHP - Laravel',
-        '3. Database: SQL Server - MySQL - Redis',
-        '4. Version Controller: Git - Github - Gitlab',
-        '5. Project Management: Backlog',
-        '',
-        'Interested:',
-        '1. Playing soccer',
-        '2. Playing video games',
-        '',
-        '+84-914-696-280 - Locdaoduc2002@gmail.com',
-    ]
+    bio = "I'm Loc Dao Duc, a Full-Stack Software Engineer with 2 years of professional experience specializing in web development using PHP/Laravel and JavaScript/ReactJS. Proven expertise in architecting RESTful APIs, database optimization, and implementing search/caching solutions.";
+    hobbiesIntro = "Adept at collaborating closely within Agile teams to transform requirements into clean, maintainable, and high-performance software. When not coding, you can find me playing soccer or video games.";
+
+    skillCategories = [
+        { name: 'LANGUAGES', list: ['PHP', 'JavaScript', 'Java'] },
+        { name: 'FRAMEWORKS', list: ['Laravel', 'ReactJS', 'Angular', 'Spring'] },
+        { name: 'DATABASE', list: ['MySQL', 'Redis'] },
+        { name: 'INFRA & TOOLS', list: ['Docker', 'Git', 'GitHub', 'GitLab', 'Backlog'] }
+    ];
+
+    certifications = [
+        "TOEIC Listening & Reading – 890/990 (by ETS)"
+    ];
 
     contacts = [
         {
+            'name': 'Facebook',
             'link': 'https://www.facebook.com/loc.daoduc.3',
             'img': './assets/resource/icon/contacts/facebook.png',
         },
         {
+            'name': 'Instagram',
             'link': 'https://www.instagram.com/locdd02/',
             'img': './assets/resource/icon/contacts/instagram.png',
         },
         {
-            'link': 'https://www.linkedin.com/in/đào-lộc-a0a17624a',
+            'name': 'LinkedIn',
+            'link': 'https://linkedin.com/in/locdaoduc02',
             'img': './assets/resource/icon/contacts/linkedin.png',
         },
         {
+            'name': 'GitHub',
             'link': 'https://github.com/nicejjss',
             'img': './assets/resource/icon/contacts/github.png',
         },
@@ -49,32 +47,80 @@ export class AboutController extends BaseController {
     }
 
     displayLeftDetail(element) {
-        element.classList.add('bordered');
-        element.classList.add('about-text');
-        element.style.width = '100%';
-        element.style.background = 'linear-gradient(45deg, #ef55554a, #fdff6dad)';
-        this.displayAnimation(element, 'fromBottomToTop', 0.5, 'linear', 0);
+        element.className = 'about-left-card bordered';
+        this.displayAnimation(element, 'fromBottomToTop', 0.6, 'cubic-bezier(0.16, 1, 0.3, 1)', 0);
 
-        this.infors.forEach((infor,key) => {
-            if (infor) {
-                let inforText = document.createElement('div');
-                inforText.textContent = infor;
-                inforText.classList.add('text-info');
-                inforText.classList.add('relative');
-                this.displayAnimation(inforText, 'fromBottomToTop', 0.2, 'ease-out', key * 0.5);
-                element.appendChild(inforText);
-            } else {
-                let inforText = document.createElement('br');
-                element.appendChild(inforText);
-            }
+        // Header Title
+        let title = document.createElement('h2');
+        title.className = 'section-title';
+        title.innerText = 'About Me';
+        element.appendChild(title);
 
+        // Bio section
+        let bioPara = document.createElement('p');
+        bioPara.className = 'about-bio';
+        bioPara.innerText = this.bio;
+        element.appendChild(bioPara);
+
+        let hobbyPara = document.createElement('p');
+        hobbyPara.className = 'about-bio';
+        hobbyPara.innerText = this.hobbiesIntro;
+        element.appendChild(hobbyPara);
+
+        // Skills Group
+        let skillsHeading = document.createElement('h3');
+        skillsHeading.className = 'sub-section-title';
+        skillsHeading.innerText = 'Tech Stack';
+        element.appendChild(skillsHeading);
+
+        let skillsContainer = document.createElement('div');
+        skillsContainer.className = 'skills-container';
+
+        this.skillCategories.forEach((cat, index) => {
+            let catRow = document.createElement('div');
+            catRow.className = 'skill-row';
             
+            let catName = document.createElement('span');
+            catName.className = 'skill-cat-name';
+            catName.innerText = cat.name;
+            
+            let catTags = document.createElement('div');
+            catTags.className = 'skill-tags';
+            
+            cat.list.forEach(skill => {
+                let tag = document.createElement('span');
+                tag.className = 'skill-tag';
+                tag.innerText = skill;
+                catTags.appendChild(tag);
+            });
+            
+            catRow.appendChild(catName);
+            catRow.appendChild(catTags);
+            skillsContainer.appendChild(catRow);
         });
+
+        element.appendChild(skillsContainer);
+
+        // Certifications Group
+        let certHeading = document.createElement('h3');
+        certHeading.className = 'sub-section-title';
+        certHeading.innerText = 'Certifications';
+        element.appendChild(certHeading);
+
+        let certList = document.createElement('ul');
+        certList.className = 'certifications-list';
+        this.certifications.forEach(cert => {
+            let li = document.createElement('li');
+            li.className = 'cert-item';
+            li.innerText = cert;
+            certList.appendChild(li);
+        });
+        element.appendChild(certList);
     }
 
     displayRight() {
-        let contenContainer = document.createElement('div');
-        contenContainer.id = 'content-container';
+        let contentContainer = document.createElement('div');
+        contentContainer.id = 'content-container';
 
         let contactContainer = document.createElement('div');
         contactContainer.id = 'contact-container';
@@ -84,16 +130,15 @@ export class AboutController extends BaseController {
         musicContainer.id = 'music-container';
         this.musicDetail(musicContainer);
 
-        contenContainer.appendChild(contactContainer);
-        contenContainer.appendChild(musicContainer);
-        super.displayRight(contenContainer);
+        contentContainer.appendChild(contactContainer);
+        contentContainer.appendChild(musicContainer);
+        super.displayRight(contentContainer);
     }
 
     contactDetail(element) {
-        let contactText = document.createElement('div');
-        contactText.id = 'contact-text';
-        contactText.classList.add('fontsize40');
-        contactText.textContent = 'You can see me on:';
+        let contactText = document.createElement('h2');
+        contactText.className = 'section-title';
+        contactText.textContent = 'Get In Touch';
 
         let contactList = document.createElement('ul');
         contactList.id = 'contact-list';
@@ -108,7 +153,7 @@ export class AboutController extends BaseController {
             let li = document.createElement('li');
             li.className = 'contact-item relative';
             this.contactItemDetail(li, contact);
-            this.displayAnimation(li, 'fromRightToLeft', 0.5, 'linear', index * 0.5);
+            this.displayAnimation(li, 'fromRightToLeft', 0.5, 'cubic-bezier(0.16, 1, 0.3, 1)', index * 0.1);
             contactList.appendChild(li);
         });
     }
@@ -116,26 +161,35 @@ export class AboutController extends BaseController {
     contactItemDetail(li, contact) {
         let a = document.createElement('a');
         a.href = contact.link;
+        a.target = '_blank';
+        a.className = 'contact-link-pill';
+        
         let img = document.createElement('img');
         img.src = contact.img;
-        img.classList.add('contact-icon');
+        img.alt = contact.name;
+        img.className = 'contact-icon';
+        
+        let span = document.createElement('span');
+        span.innerText = contact.name;
+        
         a.appendChild(img);
+        a.appendChild(span);
         li.appendChild(a);
     }
 
     musicDetail(musicContainer) {
-        let musicText = document.createElement('div');
-        musicText.id = 'music-text';
-        musicText.textContent = 'If you get bored:';
-        musicText.classList.add('fontsize40');
+        let musicText = document.createElement('h3');
+        musicText.className = 'sub-section-title';
+        musicText.textContent = "What I'm listening to";
 
         let musicList = document.createElement('iframe');
         musicList.id = 'music-list';
-        musicList.classList.add('relative');
+        musicList.className = 'relative bordered';
         musicList.src = 'https://open.spotify.com/embed/playlist/5K4XVUWJlHyo35nJ30qY90?utm_source=generator';
         musicList.setAttribute('frameborder', FLAG_OFF);
-        // musicList.setAttribute('loading', 'lazy');
-        this.displayAnimation(musicList, 'fromBottomToTop', 1, 'linear', 0);
+        musicList.setAttribute('allow', 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture');
+        
+        this.displayAnimation(musicList, 'fromBottomToTop', 0.8, 'cubic-bezier(0.16, 1, 0.3, 1)', 0.2);
 
         musicContainer.appendChild(musicText);
         musicContainer.appendChild(musicList);

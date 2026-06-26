@@ -1,28 +1,43 @@
 #navigation {
     display: flex;
     height: 100%;
-    margin: var(--FLAG-OFF);
-    justify-content: end;
+    margin: 0;
+    justify-content: flex-end;
     align-items: center;
+    list-style: none;
+    font-family: var(--font-sans);
 }
 
 #navigation li {
-    margin: var(--FLAG-OFF) 2vh;
+    margin: 0 1.5rem;
     cursor: pointer;
-    padding: 10px;
-    font-weight: bold;
+    padding: 8px 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    color: var(--text-color);
     position: relative;
+    transition: color 0.25s ease;
 }
 
-#navigation li:hover,#navigation li:active {
-    color: #fab95b;
-    transition: all 0.2s linear;
+#navigation li:hover,
+#navigation li.active {
+    color: var(--primary-color);
 }
 
 #navigation li::after {
     content: '';
     position: absolute;
-    bottom: var(--FLAG-OFF);
-    width: 100%;
-    left: var(--FLAG-OFF);
+    bottom: 0;
+    left: 12px;
+    right: 12px;
+    height: 3px;
+    border-radius: 2px;
+    background-color: var(--primary-color);
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+}
+
+#navigation li:hover::after {
+    transform: scaleX(1);
 }

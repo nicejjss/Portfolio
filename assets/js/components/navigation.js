@@ -1,5 +1,5 @@
-import { BaseController } from "./base.js";
-import { navigations } from "./constants.js"
+import { BaseController } from "./base.js?v=5";
+import { navigations } from "./constants.js?v=5"
 
 
 export class NavigationController extends BaseController {
@@ -11,7 +11,7 @@ export class NavigationController extends BaseController {
             let li = document.createElement('li');
             li.id = item;
             li.classList.add('cleardot');
-            li.textContent = item.toUpperCase();
+            li.textContent = item === 'projects' ? 'PET PROJECTS' : item.toUpperCase();
             ul.appendChild(li);
         });
         this.displayItemContext(ul);
