@@ -7,6 +7,28 @@ export class CodeController extends BaseController {
     
     codeItems = [
         {
+            'name': 'Black Cat Pixel Cursor',
+            'description': 'A 4-legged chibi black cat cursor extension with click combos, continuous scroll roll, curious hover (?), fish toss, synthesized purr sound, and 3 hidden Easter eggs.',
+            'tech': ['Chrome MV3', 'JavaScript', 'Canvas', 'Web Audio'],
+            'link': '#',
+            'img': './assets/resource/image/web/black-cat-cursor.png',
+            'status': FLAG_OFF,
+            'statusLabel': 'In Review',
+            'actionLabel': 'Chrome Web Store (Soon)',
+            'year': 2026,
+        },
+        {
+            'name': 'MeowExten',
+            'description': 'A virtual browser pet extension that adds an animated cat wandering across web pages with cursor chasing, petting purrs, sleeping, and quick toolbar toggle.',
+            'tech': ['Chrome MV3', 'JavaScript', 'CSS3'],
+            'link': 'https://chromewebstore.google.com/detail/oifafpafcoeceafkidomlcjdohekffcc',
+            'img': './assets/resource/image/web/meow-exten.png',
+            'status': FLAG_ON,
+            'statusLabel': 'Published',
+            'actionLabel': 'Chrome Web Store',
+            'year': 2026,
+        },
+        {
             'name': 'DOTS',
             'description': 'An interactive visual logic puzzle game built using React and canvas element.',
             'tech': ['ReactJS', 'Canvas', 'CSS3'],
@@ -139,7 +161,7 @@ export class CodeController extends BaseController {
             let dot = document.createElement('span');
             dot.className = 'status-dot';
             
-            let text = document.createTextNode(project.status ? 'Active' : 'Archived');
+            let text = document.createTextNode(project.statusLabel || (project.status ? 'Active' : 'Archived'));
             statusSpan.appendChild(dot);
             statusSpan.appendChild(text);
             
@@ -147,7 +169,11 @@ export class CodeController extends BaseController {
             actionLink.className = 'project-action-link';
             actionLink.href = project.link;
             actionLink.target = project.link === '#' ? '_self' : '_blank';
-            actionLink.innerHTML = project.link === '#' ? 'Unavailable' : 'Launch Site <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>';
+            if (project.link !== '#') {
+                actionLink.rel = 'noopener noreferrer';
+            }
+            const label = project.actionLabel || (project.link === '#' ? 'Unavailable' : 'Launch Site');
+            actionLink.innerHTML = project.link === '#' ? label : `${label} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>`;
             if (project.link === '#') {
                 actionLink.classList.add('disabled');
                 actionLink.onclick = (e) => e.preventDefault();
