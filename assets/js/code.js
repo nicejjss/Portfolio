@@ -1,5 +1,5 @@
-import { BaseController } from "./components/base.js?v=5";
-import { FLAG_OFF, FLAG_ON } from "./components/constants.js?v=5"
+import { BaseController } from "./components/base.js?v=6";
+import { FLAG_OFF, FLAG_ON } from "./components/constants.js?v=6"
 
 export class CodeController extends BaseController {
 
@@ -34,6 +34,7 @@ export class CodeController extends BaseController {
             'tech': ['ReactJS', 'Canvas', 'CSS3'],
             'link': 'https://dots-react.vercel.app/',
             'img': './assets/resource/image/web/dots.png',
+            'imgFit': 'contain',
             'status': FLAG_ON,
             'year': 2025,
         },
@@ -104,7 +105,7 @@ export class CodeController extends BaseController {
             
             let img = document.createElement('img');
             img.alt = project.name;
-            img.className = 'project-img';
+            img.className = 'project-img' + (project.imgFit === 'contain' ? ' contain' : '');
             if (project.img) {
                 img.src = project.img;
             } else {

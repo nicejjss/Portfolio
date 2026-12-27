@@ -38,6 +38,7 @@
     transition: transform 0.25s ease;
 }
 
-#navigation li:hover::after {
+#navigation li:hover::after,
+#navigation li.active::after {
     transform: scaleX(1);
 }

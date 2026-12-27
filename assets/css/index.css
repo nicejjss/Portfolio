@@ -1,10 +1,10 @@
-@import url("./components/constants.css?v=5");
-@import url("./components/background.css?v=5");
-@import url("./components/navigation.css?v=5");
-@import url("./home.css?v=5");
-@import url("./code.css?v=5");
-@import url("./about.css?v=5");
-@import url("./timeline.css?v=5");
+@import url("./components/constants.css?v=6");
+@import url("./components/background.css?v=6");
+@import url("./components/navigation.css?v=6");
+@import url("./home.css?v=6");
+@import url("./code.css?v=6");
+@import url("./about.css?v=7");
+@import url("./timeline.css?v=6");
 
 * {
     margin: 0;

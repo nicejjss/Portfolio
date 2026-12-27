@@ -1,8 +1,8 @@
-import { FLAG_OFF, FLAG_ON, aboutbg, backgrounds, codebg, homebg, timebg} from "./constants.js?v=5";
-import { AboutController } from "../about.js?v=5";
-import { CodeController } from "../code.js?v=5";
-import { HomeController } from "../home.js?v=5";
-import { TimelineController } from "../timeline.js?v=5";
+import { FLAG_OFF, FLAG_ON, aboutbg, backgrounds, codebg, homebg, timebg} from "./constants.js?v=6";
+import { AboutController } from "../about.js?v=6";
+import { CodeController } from "../code.js?v=6";
+import { HomeController } from "../home.js?v=6";
+import { TimelineController } from "../timeline.js?v=6";
 
 export class Background {
 

@@ -1,20 +1,21 @@
-import { BaseController } from "./components/base.js?v=5";
-import { FLAG_OFF } from './components/constants.js?v=5'
+import { BaseController } from "./components/base.js?v=6";
+import { FLAG_OFF } from './components/constants.js?v=6'
 
 export class AboutController extends BaseController {
 
-    bio = "I'm Loc Dao Duc, a Full-Stack Software Engineer with 2 years of professional experience specializing in web development using PHP/Laravel and JavaScript/ReactJS. Proven expertise in architecting RESTful APIs, database optimization, and implementing search/caching solutions.";
-    hobbiesIntro = "Adept at collaborating closely within Agile teams to transform requirements into clean, maintainable, and high-performance software. When not coding, you can find me playing soccer or video games.";
+    bio = "I'm Loc Dao Duc, a Full-Stack Software Engineer with ~3 years of production experience at VTI (since Feb 2024). I build reliable enterprise recruitment and payroll systems with PHP (Laravel), ReactJS, MySQL, and Redis — focusing on RESTful API design, SQL optimization, and async background queues.";
+    hobbiesIntro = "Experienced in end-to-end debugging across UI, API, cache, and database layers alongside BA and QA teams in Agile (Scrum). Beyond work, I enjoy shipping Chrome extensions, football, and gaming.";
 
     skillCategories = [
-        { name: 'LANGUAGES', list: ['PHP', 'JavaScript', 'Java'] },
-        { name: 'FRAMEWORKS', list: ['Laravel', 'ReactJS', 'Angular', 'Spring'] },
-        { name: 'DATABASE', list: ['MySQL', 'Redis'] },
-        { name: 'INFRA & TOOLS', list: ['Docker', 'Git', 'GitHub', 'GitLab', 'Backlog'] }
+        { name: 'BACKEND & API', list: ['PHP (Laravel)', 'RESTful APIs', 'Java (Spring Boot - Basic)'] },
+        { name: 'FRONTEND', list: ['JavaScript', 'ReactJS', 'TypeScript (Basic)', 'HTML5 / CSS3'] },
+        { name: 'DATA & CACHE', list: ['MySQL', 'Redis'] },
+        { name: 'DEVOPS & TOOLS', list: ['Docker (Basic)', 'GitLab CI/CD', 'Linux CLI (Basic)', 'Git', 'Postman', 'Scrum'] }
     ];
 
     certifications = [
-        "TOEIC Listening & Reading – 890/990 (by ETS)"
+        "Claude Certified Architect – Foundations (CCAR-F) — Anthropic (Dec 2026)",
+        "TOEIC Listening & Reading – 890/990 (ETS)"
     ];
 
     contacts = [

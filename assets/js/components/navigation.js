@@ -1,5 +1,5 @@
-import { BaseController } from "./base.js?v=5";
-import { navigations } from "./constants.js?v=5"
+import { BaseController } from "./base.js?v=6";
+import { navigations } from "./constants.js?v=6"
 
 
 export class NavigationController extends BaseController {

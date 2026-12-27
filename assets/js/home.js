@@ -1,10 +1,10 @@
-import { BaseController } from "./components/base.js?v=5";
+import { BaseController } from "./components/base.js?v=6";
 export class HomeController extends BaseController {
 
     dynamicTexts = [
-        'Developer',
-        'Gamer',
-        'Dream Maker',
+        'Full-Stack Dev',
+        'Laravel & React',
+        'Builder',
     ];
 
     staticText = "I'm";
@@ -20,6 +20,7 @@ export class HomeController extends BaseController {
         let image = document.createElement('img');
         image.classList.add('image');
         image.src = './assets/resource/image/anhdung2.jpg';
+        image.alt = 'Loc Dao Duc';
 
         imageContainer.appendChild(image);
         this.displayAnimation(imageContainer, 'fromRightToLeft', 0.5, 'linear',0.5);
@@ -36,7 +37,7 @@ export class HomeController extends BaseController {
         // Welcome Badge
         let badge = document.createElement('span');
         badge.className = 'welcome-badge';
-        badge.innerText = 'HELLO, WORLD! 👋';
+        badge.innerText = 'LOC DAO DUC · HANOI, VIETNAM';
         element.appendChild(badge);
         this.displayAnimation(badge, 'fromLeftToRight', 0.5, 'ease-out', 0);
 
@@ -58,7 +59,7 @@ export class HomeController extends BaseController {
         // Professional Intro
         let introPara = document.createElement('p');
         introPara.className = 'home-intro';
-        introPara.innerText = 'IT Engineer & Full-Stack Developer based in Vietnam. Building elegant, high-performance web applications with a focus on polished user experiences.';
+        introPara.innerText = 'Full-Stack Software Engineer with ~3 years of production experience building enterprise web systems with PHP (Laravel), ReactJS, MySQL, and Redis.';
         element.appendChild(introPara);
         this.displayAnimation(introPara, 'fromLeftToRight', 0.5, 'ease-out', 0.4);
     }

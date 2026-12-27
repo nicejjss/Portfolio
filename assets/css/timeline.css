@@ -1,11 +1,14 @@
 .timeline-header {
-    margin-bottom: 2rem;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto 1.5rem auto;
     animation: fromBottomToTop 0.5s ease-out;
 }
 
 .timeline-tree {
     position: relative;
-    max-width: 850px;
+    width: 100%;
+    max-width: 960px;
     margin: 0 auto;
     padding: 1.5rem 0;
 }
@@ -54,11 +57,11 @@
 }
 
 .timeline-item.left .timeline-marker {
-    right: -10px;
+    right: -8px;
 }
 
 .timeline-item.right .timeline-marker {
-    left: -10px;
+    left: -8px;
 }
 
 .timeline-card {
@@ -151,7 +154,7 @@
     
     .timeline-item.left .timeline-marker,
     .timeline-item.right .timeline-marker {
-        left: 10px;
+        left: 14px;
         right: auto;
     }
 }

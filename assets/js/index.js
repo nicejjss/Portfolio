@@ -1,9 +1,9 @@
-import { AboutController } from './about.js?v=5';
-import { Background } from './components/background.js?v=5';
+import { AboutController } from './about.js?v=6';
+import { Background } from './components/background.js?v=6';
 import { CodeController } from './code.js?v=6';
-import { HomeController } from './home.js?v=5';
-import { NavigationController } from './components/navigation.js?v=5';
-import { TimelineController } from './timeline.js?v=5';
+import { HomeController } from './home.js?v=6';
+import { NavigationController } from './components/navigation.js?v=6';
+import { TimelineController } from './timeline.js?v=6';
 
 class Index {
 
@@ -70,7 +70,7 @@ class Index {
         }
 
         document.getElementById('timeline').onclick = () => {
-            let listCode = document.getElementById('list-timeline');
+            let listCode = document.getElementById('list-timeLine');
             if (!document.body.contains(listCode)) {
                 this.aboutController.clearContext();
                 this.homeController.clearContext();

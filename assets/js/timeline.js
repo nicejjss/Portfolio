@@ -1,4 +1,4 @@
-import { BaseController } from "./components/base.js?v=5";
+import { BaseController } from "./components/base.js?v=6";
 
 export class TimelineController extends BaseController {
 
@@ -8,20 +8,27 @@ export class TimelineController extends BaseController {
         {
             'name': 'VTI',
             'role': 'Full-Stack Developer',
-            'description': 'Drive the end-to-end development lifecycle of enterprise web applications, specializing in e-recruitment platforms and internal HR/attendance systems. Architect RESTful APIs using Laravel and build responsive interfaces in ReactJS.',
+            'description': 'Delivering end-to-end enterprise web applications across backend, frontend, cache, and database layers in Agile (Scrum) teams, collaborating closely with BA and QA for clean UAT and production stability.',
             'projects': [
-                'Direct Entenshoku (Recruitment Web App) — Web platform for managing recruitment pipelines. Tech: Laravel, ReactJS, MySQL, Redis, Elasticsearch.',
-                'YST Payroll (Attendance Management System) — Internal HR solution automating salary and shift management. Tech: Laravel, MySQL, Redis.'
+                'Direct Entenshoku (Feb 2024 – Present) — Enterprise recruitment platform: modular Laravel RESTful APIs, ReactJS interfaces, MySQL indexing & query tuning, Redis caching and queues. Tech: PHP (Laravel), ReactJS, MySQL, Redis, GitLab, Docker.',
+                'YST Payroll (Jan 2025 – Apr 2025) — Attendance tracking & automated salary system: rule-based Laravel calculation APIs (hourly/daily, overtime, allowances), ReactJS workflows, MySQL integrity & UAT support. Tech: PHP (Laravel), ReactJS, MySQL, Redis.'
             ],
             'img': './assets/resource/image/timeline/vti.jpg',
-            'year': "Feb 2024 - Present",
+            'year': "Feb 2024 – Present",
         },
         {
-            'name': 'GRADUATION - HOU',
-            'role': "Bachelor's Degree in IT",
-            'description': 'Hanoi Open University (GPA: 3.0). Focused on software engineering, databases, system design, and web development frameworks.',
+            'name': 'ANTHROPIC & CHROME WEB STORE',
+            'role': 'Certifications & Independent Projects',
+            'description': 'Earned Claude Certified Architect – Foundations (CCAR-F, Dec 2026), achieved TOEIC 890/990 (ETS), and shipped interactive browser extensions to the Chrome Web Store (MeowExten & Black Cat Pixel Cursor).',
+            'img': './assets/resource/image/timeline/cert-ext.png',
+            'year': "2026",
+        },
+        {
+            'name': 'HANOI OPEN UNIVERSITY (HOU)',
+            'role': "Engineer's Degree in Software Engineering",
+            'description': 'Completed formal engineering studies (GPA: 3.0 / 4.0) covering Data Structures & Algorithms, Software Development, Databases, System Design, and Web Architectures.',
             'img': './assets/resource/image/timeline/graduation.jpg',
-            'year': "Oct 2020 - Mar 2025",
+            'year': "Oct 2020 – Mar 2025",
         },
     ];
 

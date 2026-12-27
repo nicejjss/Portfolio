@@ -33,6 +33,7 @@ export class BaseController {
         let right = document.getElementById('right-side');
         right.innerHTML = '';
         right.removeAttribute('class');
+        right.removeAttribute('style');
         left.removeAttribute('style');
     }
 
