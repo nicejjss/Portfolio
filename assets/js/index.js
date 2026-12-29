@@ -1,6 +1,6 @@
 import { AboutController } from './about.js?v=6';
 import { Background } from './components/background.js?v=6';
-import { CodeController } from './code.js?v=6';
+import { CodeController } from './code.js?v=7';
 import { HomeController } from './home.js?v=6';
 import { NavigationController } from './components/navigation.js?v=6';
 import { TimelineController } from './timeline.js?v=6';

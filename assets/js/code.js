@@ -8,13 +8,13 @@ export class CodeController extends BaseController {
     codeItems = [
         {
             'name': 'Black Cat Pixel Cursor',
-            'description': 'A 4-legged chibi black cat cursor extension with click combos, continuous scroll roll, curious hover (?), fish toss, synthesized purr sound, and 3 hidden Easter eggs.',
+            'description': 'A 4-legged chibi black cat cursor extension with click combos, continuous scroll roll, curious hover (?), fish toss, 8 autonomous idle actions, realistic purr & meow audio, and 3 hidden Easter eggs.',
             'tech': ['Chrome MV3', 'JavaScript', 'Canvas', 'Web Audio'],
-            'link': '#',
+            'link': 'https://chromewebstore.google.com/detail/piioickagfcacjnjkkpkokmjghnedpff',
             'img': './assets/resource/image/web/black-cat-cursor.png',
-            'status': FLAG_OFF,
-            'statusLabel': 'In Review',
-            'actionLabel': 'Chrome Web Store (Soon)',
+            'status': FLAG_ON,
+            'statusLabel': 'Published',
+            'actionLabel': 'Chrome Web Store',
             'year': 2026,
         },
         {
